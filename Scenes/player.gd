@@ -2,31 +2,49 @@ extends Node2D
 
 @onready var grid = $"../GridManager"
 
-var current_node : Vector2i
+var body : Array[Vector2i] = []
 
 var held_direction : Vector2i = Vector2i.ZERO
 var queued_direction : Vector2i = Vector2i.ZERO
 
+var last_move_direction : Vector2i = Vector2i.RIGHT
+
 var move_cooldown := 0.0
 var move_interval := 0.16
+
+var pending_growth := 0
 
 
 func _ready():
 
-	current_node = Vector2i(10, 10)
+	body = [
+		Vector2i(10, 10),
+		Vector2i(9, 10),
+		Vector2i(8, 10)
+	]
 
-	global_position = grid.get_node_position(current_node)
+	queue_redraw()
+
+
+func get_head() -> Vector2i:
+	return body[0]
 
 
 func _input(event):
 
-	# Horizontal Hold
+	#
+	# Horizontal
+	#
 
 	if event.is_action_pressed("ui_left"):
-		held_direction = Vector2i.LEFT
+
+		if last_move_direction != Vector2i.RIGHT:
+			held_direction = Vector2i.LEFT
 
 	elif event.is_action_pressed("ui_right"):
-		held_direction = Vector2i.RIGHT
+
+		if last_move_direction != Vector2i.LEFT:
+			held_direction = Vector2i.RIGHT
 
 	if event.is_action_released("ui_left"):
 
@@ -38,13 +56,19 @@ func _input(event):
 		if held_direction == Vector2i.RIGHT:
 			held_direction = Vector2i.ZERO
 
-	# Vertical Queue
+	#
+	# Vertical inputs
+	#
 
 	if event.is_action_pressed("ui_up"):
-		queued_direction = Vector2i.UP
+
+		if last_move_direction != Vector2i.DOWN:
+			queued_direction = Vector2i.UP
 
 	elif event.is_action_pressed("ui_down"):
-		queued_direction = Vector2i.DOWN
+
+		if last_move_direction != Vector2i.UP:
+			queued_direction = Vector2i.DOWN
 
 
 func _process(delta):
@@ -55,7 +79,7 @@ func _process(delta):
 		return
 
 	#
-	# Try queued move first
+	# Try queued vertical first
 	#
 
 	if queued_direction != Vector2i.ZERO:
@@ -67,14 +91,12 @@ func _process(delta):
 		if moved:
 
 			queued_direction = Vector2i.ZERO
-
 			move_cooldown = move_interval
 
 			return
 
 	#
-	# Queue failed
-	# Continue horizontal movement
+	# Then horizontal
 	#
 
 	if held_direction != Vector2i.ZERO:
@@ -89,12 +111,12 @@ func move_direction(
 ) -> bool:
 
 	var neighbours = grid.get_neighbours(
-		current_node
-	)
+			get_head()
+		)
 
 	for neighbour in neighbours:
 
-		var delta = neighbour - current_node
+		var delta =	neighbour - get_head()
 
 		match direction:
 
@@ -102,40 +124,109 @@ func move_direction(
 
 				if delta.x < 0:
 
-					move_to_node(neighbour)
+					move_to_node(
+						neighbour,
+						Vector2i.LEFT
+					)
+
 					return true
 
 			Vector2i.RIGHT:
 
 				if delta.x > 0:
 
-					move_to_node(neighbour)
+					move_to_node(
+						neighbour,
+						Vector2i.RIGHT
+					)
+
 					return true
 
 			Vector2i.UP:
 
 				if delta.y < 0:
 
-					move_to_node(neighbour)
+					move_to_node(
+						neighbour,
+						Vector2i.UP
+					)
+
 					return true
 
 			Vector2i.DOWN:
 
 				if delta.y > 0:
 
-					move_to_node(neighbour)
+					move_to_node(
+						neighbour,
+						Vector2i.DOWN
+					)
+
 					return true
 
 	return false
 
 
-func move_to_node(node : Vector2i):
+func move_to_node(
+	node : Vector2i,
+	direction : Vector2i
+):
 
-	current_node = node
+	last_move_direction = direction
+
+	body.push_front(node)
+
+	if pending_growth > 0:
+
+		pending_growth -= 1
+
+	else:
+
+		body.pop_back()
 
 	print(
-		"Moved to ",
-		current_node
+		"Head: ",
+		body[0],
+		" Last Move: ",
+		last_move_direction
 	)
 
-	global_position = grid.get_node_position(node)
+	queue_redraw()
+
+
+func grow():
+
+	pending_growth += 1
+
+
+func occupies_node(
+	node : Vector2i
+) -> bool:
+
+	return body.has(node)
+
+
+func _draw():
+
+	for i in range(body.size() - 1):
+
+		draw_line(
+			grid.get_node_position(
+				body[i]
+			),
+			grid.get_node_position(
+				body[i + 1]
+			),
+			Color.HOT_PINK,
+			16.0
+		)
+
+	for segment in body:
+
+		draw_circle(
+			grid.get_node_position(
+				segment
+			),
+			10.0,
+			Color.HOT_PINK
+		)
