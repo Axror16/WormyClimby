@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cha6futtnf4t3"]
+
+[ext_resource type="PackedScene" uid="uid://cno8g4vgiq1uh" path="res://Scenes/player.tscn" id="2_8rbpu"]
+[ext_resource type="Texture2D" uid="uid://dtnxpry0hmkom" path="res://CrapAssets/BigWall.png" id="2_fuudy"]
+[ext_resource type="PackedScene" uid="uid://bjgpkjbh6urb1" path="res://Scenes/grid_manager.tscn" id="3_8rbpu"]
+[ext_resource type="Script" uid="uid://b4a22g33gxr3o" path="res://Scenes/grid_manager.gd" id="4_fuudy"]
+
+[node name="Level" type="Node2D" unique_id=1383993410]
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1522887941]
+position = Vector2(-185, -182)
+scale = Vector2(0.45580712, 0.45580712)
+texture = ExtResource("2_fuudy")
+centered = false
+
+[node name="GridManager" parent="." unique_id=961521589 instance=ExtResource("3_8rbpu")]
+script = ExtResource("4_fuudy")
+
+[node name="Player" parent="." unique_id=1972655154 instance=ExtResource("2_8rbpu")]

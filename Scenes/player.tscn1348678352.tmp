@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cno8g4vgiq1uh"]
+
+[ext_resource type="Texture2D" uid="uid://cvnvgl8ppmeml" path="res://CrapAssets/Grorb.png" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://dnt1nsn02lrox" path="res://Scenes/player.gd" id="2_script"]
+
+[node name="Player" type="Node2D" unique_id=1972655154]
+script = ExtResource("2_script")
+
+[node name="Grorb" type="Sprite2D" parent="." unique_id=2020271232]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_v0iea")
