@@ -1,7 +1,7 @@
 extends Node2D
 
-@export var columns := 22
-@export var rows := 13
+@export var columns := 21
+@export var rows := 12
 
 @export var horizontal_spacing := 64
 @export var vertical_spacing := 63
@@ -22,8 +22,6 @@ func generate_grid():
 		# Staggered rows need one extra node
 		var row_columns = columns
 
-		if row % 2 == 1:
-			row_columns += 1
 
 		for col in range(row_columns):
 
@@ -73,7 +71,7 @@ func get_neighbours(coord: Vector2i) -> Array:
 	return neighbours
 
 
-func debug_draw():
+func _draw():
 
 	for coord in nodes:
 
