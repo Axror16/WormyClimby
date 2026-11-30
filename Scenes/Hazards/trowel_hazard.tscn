@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://x51xag4ypo1p"]
+
+[ext_resource type="Script" uid="uid://e5q30pliykwi" path="res://Scenes/Hazards/trowel_hazard.gd" id="1_jjkcs"]
+
+[node name="TrowelHazard" type="Node2D" unique_id=1558509713]
+script = ExtResource("1_jjkcs")

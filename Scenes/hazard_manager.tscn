@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cjde7ruq885kt"]
+
+[ext_resource type="Script" uid="uid://d3b56ygrxic7k" path="res://Scenes/hazard_manager.gd" id="1_jtwx8"]
+[ext_resource type="PackedScene" uid="uid://x51xag4ypo1p" path="res://Scenes/Hazards/trowel_hazard.tscn" id="2_2kjah"]
+[ext_resource type="PackedScene" uid="uid://rnuex6efpo4t" path="res://Scenes/Hazards/peck_hazard.tscn" id="2_d4uol"]
+[ext_resource type="PackedScene" uid="uid://dyjcmyx4mvc85" path="res://Scenes/Hazards/spade_hazard.tscn" id="4_42lf8"]
+
+[node name="HazardManager" type="Node2D" unique_id=1590069223]
+script = ExtResource("1_jtwx8")
+peck_scene = ExtResource("2_d4uol")
+trowel_scene = ExtResource("2_2kjah")
+spade_scene = ExtResource("4_42lf8")

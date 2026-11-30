@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dtnxpry0hmkom" path="res://CrapAssets/BigWall.png" id="2_fuudy"]
 [ext_resource type="PackedScene" uid="uid://bjgpkjbh6urb1" path="res://Scenes/grid_manager.tscn" id="3_8rbpu"]
 [ext_resource type="Script" uid="uid://b4a22g33gxr3o" path="res://Scenes/grid_manager.gd" id="4_fuudy"]
+[ext_resource type="PackedScene" uid="uid://cjde7ruq885kt" path="res://Scenes/hazard_manager.tscn" id="5_tj5wv"]
+[ext_resource type="PackedScene" uid="uid://rnuex6efpo4t" path="res://Scenes/Hazards/peck_hazard.tscn" id="6_ienac"]
 
 [node name="Level" type="Node2D" unique_id=1383993410]
 
@@ -17,3 +19,6 @@ centered = false
 script = ExtResource("4_fuudy")
 
 [node name="Player" parent="." unique_id=1972655154 instance=ExtResource("2_8rbpu")]
+
+[node name="HazardManager" parent="." unique_id=1590069223 instance=ExtResource("5_tj5wv")]
+peck_scene = ExtResource("6_ienac")

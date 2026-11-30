@@ -71,7 +71,7 @@ func get_neighbours(coord: Vector2i) -> Array:
 	return neighbours
 
 
-func _draw():
+func debug_draw():
 
 	for coord in nodes:
 
