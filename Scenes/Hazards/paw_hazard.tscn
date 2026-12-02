@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://be4quym246n4o"]
+
+[ext_resource type="Script" uid="uid://4rbg4ooynte4" path="res://Scenes/Hazards/paw_hazard.gd" id="1_6lg5e"]
+
+[node name="PawHazard" type="Node2D" unique_id=1815419656]
+script = ExtResource("1_6lg5e")

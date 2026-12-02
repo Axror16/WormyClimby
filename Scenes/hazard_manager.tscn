@@ -4,9 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://x51xag4ypo1p" path="res://Scenes/Hazards/trowel_hazard.tscn" id="2_2kjah"]
 [ext_resource type="PackedScene" uid="uid://rnuex6efpo4t" path="res://Scenes/Hazards/peck_hazard.tscn" id="2_d4uol"]
 [ext_resource type="PackedScene" uid="uid://dyjcmyx4mvc85" path="res://Scenes/Hazards/spade_hazard.tscn" id="4_42lf8"]
+[ext_resource type="PackedScene" uid="uid://be4quym246n4o" path="res://Scenes/Hazards/paw_hazard.tscn" id="5_42lf8"]
 
 [node name="HazardManager" type="Node2D" unique_id=1590069223]
 script = ExtResource("1_jtwx8")
 peck_scene = ExtResource("2_d4uol")
 trowel_scene = ExtResource("2_2kjah")
 spade_scene = ExtResource("4_42lf8")
+paw_scene = ExtResource("5_42lf8")
