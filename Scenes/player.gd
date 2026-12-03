@@ -14,6 +14,10 @@ var move_interval := 0.16
 
 var pending_growth := 0
 
+var invulnerable := false
+var invulnerable_timer := 0.0
+var invulnerable_duration := 0.75
+
 
 func _ready():
 
@@ -27,14 +31,11 @@ func _ready():
 
 
 func get_head() -> Vector2i:
+
 	return body[0]
 
 
 func _input(event):
-
-	#
-	# Horizontal
-	#
 
 	if event.is_action_pressed("ui_left"):
 
@@ -56,10 +57,6 @@ func _input(event):
 		if held_direction == Vector2i.RIGHT:
 			held_direction = Vector2i.ZERO
 
-	#
-	# Vertical inputs
-	#
-
 	if event.is_action_pressed("ui_up"):
 
 		if last_move_direction != Vector2i.DOWN:
@@ -75,12 +72,16 @@ func _process(delta):
 
 	move_cooldown -= delta
 
+	if invulnerable:
+
+		invulnerable_timer -= delta
+
+		if invulnerable_timer <= 0:
+
+			invulnerable = false
+
 	if move_cooldown > 0:
 		return
-
-	#
-	# Try queued vertical first
-	#
 
 	if queued_direction != Vector2i.ZERO:
 
@@ -95,10 +96,6 @@ func _process(delta):
 
 			return
 
-	#
-	# Then horizontal
-	#
-
 	if held_direction != Vector2i.ZERO:
 
 		if move_direction(held_direction):
@@ -111,12 +108,12 @@ func move_direction(
 ) -> bool:
 
 	var neighbours = grid.get_neighbours(
-			get_head()
-		)
+		get_head()
+	)
 
 	for neighbour in neighbours:
 
-		var delta =	neighbour - get_head()
+		var delta = neighbour - get_head()
 
 		match direction:
 
@@ -184,13 +181,6 @@ func move_to_node(
 
 		body.pop_back()
 
-	print(
-		"Head: ",
-		body[0],
-		" Last Move: ",
-		last_move_direction
-	)
-
 	queue_redraw()
 
 
@@ -206,7 +196,69 @@ func occupies_node(
 	return body.has(node)
 
 
+func damage(amount := 1):
+
+	if invulnerable:
+		return
+
+	invulnerable = true
+	invulnerable_timer = invulnerable_duration
+
+	for i in range(amount):
+
+		if body.size() > 1:
+
+			body.pop_back()
+
+		else:
+
+			die()
+			return
+
+	print(
+		"Damage Taken: ",
+		amount
+	)
+
+	print(
+		"Length: ",
+		body.size()
+	)
+
+	queue_redraw()
+
+
+func damage_nodes(
+	nodes : Array
+):
+
+	var hits := 0
+
+	for node in nodes:
+
+		if body.has(node):
+
+			hits += 1
+
+	if hits > 0:
+
+		damage(hits)
+
+
+func die():
+
+	print("GAME OVER")
+
+	queue_free()
+
+
 func _draw():
+
+	var body_color := Color.HOT_PINK
+
+	if invulnerable:
+
+		body_color = Color.RED
 
 	for i in range(body.size() - 1):
 
@@ -217,7 +269,7 @@ func _draw():
 			grid.get_node_position(
 				body[i + 1]
 			),
-			Color.HOT_PINK,
+			body_color,
 			16.0
 		)
 
@@ -228,5 +280,5 @@ func _draw():
 				segment
 			),
 			10.0,
-			Color.HOT_PINK
+			body_color
 		)

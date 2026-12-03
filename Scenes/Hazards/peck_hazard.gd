@@ -61,18 +61,8 @@ func strike():
 
 
 func check_hit():
-
-	if player.occupies_node(target_node):
-
-		print("PECK HIT")
-
-		#
-		# Replace later with:
-		# player.damage()
-		#
-
-		# Temporary test:
-		player.queue_free()
+	player.damage_nodes([target_node])
+		
 
 
 func _draw():
