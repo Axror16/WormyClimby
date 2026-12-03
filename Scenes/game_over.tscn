@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d1cinkkt2qm3r"]
+
+[ext_resource type="PackedScene" uid="uid://bw8gq31swjvyl" path="res://Scenes/death_bg.tscn" id="1_ojehl"]
+
+[node name="GameOver" type="Node2D" unique_id=99375315]
+
+[node name="DeathBG" parent="." unique_id=571075532 instance=ExtResource("1_ojehl")]

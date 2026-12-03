@@ -217,13 +217,11 @@ func damage(amount := 1, source := "null"):
 	invulnerable_timer = invulnerable_duration
 
 	for i in range(amount):
-
+		
 		if body.size() > 1:
-
 			body.pop_back()
 
-		else:
-
+		if body.size() <= 1:
 			die()
 			return
 
@@ -261,9 +259,9 @@ func damage_nodes(
 
 func die():
 
-	print("GAME OVER")
-
-	queue_free()
+	get_tree().change_scene_to_file(
+		"res://Scenes/game_over.tscn"
+	)
 
 
 func _draw():
