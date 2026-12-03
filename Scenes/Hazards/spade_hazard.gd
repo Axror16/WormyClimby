@@ -15,6 +15,8 @@ var strike_time := 0.20
 
 var timer := 0.0
 
+var hits = 0
+
 var brick_column : int
 var brick_row : int
 
@@ -85,21 +87,12 @@ func strike():
 
 
 func check_hit():
-
+	hits = 0
 	for node in affected_nodes:
-
 		if player.occupies_node(node):
-
-			print("SHOVEL HIT")
-
-			#
-			# Later:
-			# player.damage()
-			#
-
-			player.queue_free()
-
-			return
+			hits += 1
+	if hits != 0:
+		player.damage(hits, "spade")
 
 
 func _draw():

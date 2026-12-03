@@ -96,14 +96,7 @@ func check_hit():
 	for node in get_affected_nodes():
 
 		if player.occupies_node(node):
-
-			print("PAW HIT")
-
-			# Later:
-			# player.damage()
-
-			player.queue_free()
-
+			player.damage(1, "paw")
 			return
 
 

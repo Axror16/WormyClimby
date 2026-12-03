@@ -21,10 +21,22 @@ var invulnerable_duration := 0.75
 
 func _ready():
 
+	var spawn_x = randi_range(
+		4,
+		grid.columns - 1
+	)
+
+	var spawn_y = randi_range(
+		2,
+		grid.rows - 3
+	)
+
 	body = [
-		Vector2i(10, 10),
-		Vector2i(9, 10),
-		Vector2i(8, 10)
+		Vector2i(spawn_x, spawn_y),
+		Vector2i(spawn_x - 1, spawn_y),
+		Vector2i(spawn_x - 2, spawn_y),
+		Vector2i(spawn_x - 3, spawn_y),
+		Vector2i(spawn_x - 4, spawn_y)
 	]
 
 	queue_redraw()
@@ -196,7 +208,7 @@ func occupies_node(
 	return body.has(node)
 
 
-func damage(amount := 1):
+func damage(amount := 1, source := "null"):
 
 	if invulnerable:
 		return
@@ -217,7 +229,9 @@ func damage(amount := 1):
 
 	print(
 		"Damage Taken: ",
-		amount
+		amount,
+		" by: ",
+		source
 	)
 
 	print(
@@ -242,7 +256,7 @@ func damage_nodes(
 
 	if hits > 0:
 
-		damage(hits)
+		damage(hits, "node finding")
 
 
 func die():

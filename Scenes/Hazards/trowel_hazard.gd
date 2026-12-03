@@ -70,11 +70,8 @@ func check_hit():
 	)
 
 	if player.occupies_node(node):
-
-		print("TROWEL HIT")
-
-		# later:
-		# player.damage()
+		player.damage(1, "trowel")
+		return
 		
 		
 func _draw():
