@@ -4,13 +4,12 @@ extends Node2D
 
 var body : Array[Vector2i] = []
 
-var held_direction : Vector2i = Vector2i.ZERO
 var queued_direction : Vector2i = Vector2i.ZERO
 
 var last_move_direction : Vector2i = Vector2i.RIGHT
 
 var move_cooldown := 0.0
-var move_interval := 0.12
+var move_interval := 0.16
 
 var pending_growth := 0
 
@@ -49,33 +48,11 @@ func get_head() -> Vector2i:
 
 func _input(event):
 
-	if event.is_action_pressed("ui_left"):
-
-		if last_move_direction != Vector2i.RIGHT:
-			held_direction = Vector2i.LEFT
-
-	elif event.is_action_pressed("ui_right"):
-
-		if last_move_direction != Vector2i.LEFT:
-			held_direction = Vector2i.RIGHT
-
-	if event.is_action_released("ui_left"):
-
-		if held_direction == Vector2i.LEFT:
-			held_direction = Vector2i.ZERO
-
-	if event.is_action_released("ui_right"):
-
-		if held_direction == Vector2i.RIGHT:
-			held_direction = Vector2i.ZERO
-
 	if event.is_action_pressed("ui_up"):
-
 		if last_move_direction != Vector2i.DOWN:
 			queued_direction = Vector2i.UP
 
 	elif event.is_action_pressed("ui_down"):
-
 		if last_move_direction != Vector2i.UP:
 			queued_direction = Vector2i.DOWN
 
@@ -109,10 +86,18 @@ func _process(delta):
 
 			return
 
-	if held_direction != Vector2i.ZERO:
+	var horizontal_direction := Vector2i.ZERO
 
-		if move_direction(held_direction):
+	if Input.is_action_pressed("ui_left"):
+		if last_move_direction != Vector2i.RIGHT:
+			horizontal_direction = Vector2i.LEFT
 
+	elif Input.is_action_pressed("ui_right"):
+		if last_move_direction != Vector2i.LEFT:
+			horizontal_direction = Vector2i.RIGHT
+
+	if horizontal_direction != Vector2i.ZERO:
+		if move_direction(horizontal_direction):
 			move_cooldown = move_interval
 
 
