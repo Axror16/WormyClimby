@@ -16,6 +16,8 @@ var step_time := 0.40
 var timer := 0.0
 
 var start_column : int
+
+var start_row : int
 var current_row : int
 
 var max_steps := 5
@@ -31,7 +33,15 @@ func _ready():
 		grid.columns - 2
 	)
 
-	current_row = 0
+	start_row = randi_range(
+		0,
+		max(
+			0,
+			grid.rows - max_steps - 2
+		)
+	)
+
+	current_row = start_row
 
 	timer = warning_time
 

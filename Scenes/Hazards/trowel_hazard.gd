@@ -8,6 +8,8 @@ enum State {
 	SWEEP
 }
 
+static var active_rows : Array[int] = []
+
 var state := State.WARNING
 
 var target_row : int
@@ -19,14 +21,39 @@ var step_time := 0.10
 
 var current_column := -1
 
+var moving_right := true
+
 
 func _ready():
 
-	target_row = randi() % grid.rows
+	var available_rows : Array[int] = []
+
+	for row in range(grid.rows):
+
+		if !active_rows.has(row):
+
+			available_rows.append(row)
+
+	if available_rows.is_empty():
+
+		queue_free()
+		return
+
+	target_row = available_rows.pick_random()
+
+	active_rows.append(target_row)
+
+	moving_right = randf() < 0.5
 
 	timer = warning_time
 
 	queue_redraw()
+
+
+func _exit_tree():
+
+	active_rows.erase(target_row)
+
 
 func _process(delta):
 
@@ -36,11 +63,20 @@ func _process(delta):
 
 		State.WARNING:
 
+			# Required for flashing arrow
+			queue_redraw()
+
 			if timer <= 0:
 
 				state = State.SWEEP
 
-				current_column = 0
+				if moving_right:
+
+					current_column = 0
+
+				else:
+
+					current_column = grid.columns - 1
 
 				timer = step_time
 
@@ -52,16 +88,31 @@ func _process(delta):
 
 				check_hit()
 
-				current_column += 1
+				if moving_right:
+
+					current_column += 1
+
+				else:
+
+					current_column -= 1
 
 				timer = step_time
 
 				queue_redraw()
 
-				if current_column >= grid.columns:
+				if moving_right:
 
-					queue_free()
-					
+					if current_column >= grid.columns:
+
+						queue_free()
+
+				else:
+
+					if current_column < 0:
+
+						queue_free()
+
+
 func check_hit():
 
 	var node = Vector2i(
@@ -70,29 +121,98 @@ func check_hit():
 	)
 
 	if player.occupies_node(node):
+
 		player.damage(1, "trowel")
-		return
-		
-		
+
+
 func _draw():
 
 	match state:
 
 		State.WARNING:
 
-			for col in range(grid.columns):
+			var edge_node : Vector2i
 
-				var node = Vector2i(
-					col,
+			if moving_right:
+
+				edge_node = Vector2i(
+					0,
 					target_row
 				)
 
-				var pos = grid.get_node_position(node)
+			else:
 
-				draw_circle(
-					pos,
-					8,
-					Color.ORANGE
+				edge_node = Vector2i(
+					grid.columns - 1,
+					target_row
+				)
+
+			var pos = grid.get_node_position(edge_node)
+
+			var flash =(sin(Time.get_ticks_msec()* 0.01) + 1.0) * 0.5
+
+			var colour = Color.WHITE
+
+			colour.a = lerp(
+				0.25,
+				1.0,
+				flash
+			)
+
+			var size := 40.0
+
+			if moving_right:
+
+				# Main arrow shaft
+
+				draw_line(
+					pos + Vector2(-size, 0),
+					pos + Vector2(size, 0),
+					colour,
+					6.0
+				)
+
+				# Arrow head
+
+				draw_line(
+					pos + Vector2(size, 0),
+					pos + Vector2(size - 15, -15),
+					colour,
+					6.0
+				)
+
+				draw_line(
+					pos + Vector2(size, 0),
+					pos + Vector2(size - 15, 15),
+					colour,
+					6.0
+				)
+
+			else:
+
+				# Main arrow shaft
+
+				draw_line(
+					pos + Vector2(size, 0),
+					pos + Vector2(-size, 0),
+					colour,
+					6.0
+				)
+
+				# Arrow head
+
+				draw_line(
+					pos + Vector2(-size, 0),
+					pos + Vector2(-size + 15, -15),
+					colour,
+					6.0
+				)
+
+				draw_line(
+					pos + Vector2(-size, 0),
+					pos + Vector2(-size + 15, 15),
+					colour,
+					6.0
 				)
 
 		State.SWEEP:
@@ -108,6 +228,6 @@ func _draw():
 
 				draw_circle(
 					pos,
-					18,
+					18.0,
 					Color.BROWN
 				)

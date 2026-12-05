@@ -10,13 +10,13 @@ var queued_direction : Vector2i = Vector2i.ZERO
 var last_move_direction : Vector2i = Vector2i.RIGHT
 
 var move_cooldown := 0.0
-var move_interval := 0.16
+var move_interval := 0.12
 
 var pending_growth := 0
 
 var invulnerable := false
 var invulnerable_timer := 0.0
-var invulnerable_duration := 0.25
+var invulnerable_duration := 1.5
 
 
 func _ready():
@@ -82,7 +82,8 @@ func _input(event):
 
 func _process(delta):
 
-	move_cooldown -= delta
+	move_cooldown -= delta	
+	GameStats.survival_time += delta
 
 	if invulnerable:
 		invulnerable_timer -= delta
@@ -113,9 +114,6 @@ func _process(delta):
 		if move_direction(held_direction):
 
 			move_cooldown = move_interval
-	
-	## Track time alive
-	GameStats.survival_time += delta
 
 
 func move_direction(

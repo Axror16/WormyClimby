@@ -5,14 +5,13 @@ extends Node2D
 @export var spade_scene : PackedScene
 @export var paw_scene : PackedScene
 
-
 #
 # Ambient Pressure
 #
 
 var ambient_timer := 1.0
 var ambient_interval := 1.0
-
+var smartPeckNeeded := false
 
 #
 # Major Events
@@ -21,7 +20,6 @@ var ambient_interval := 1.0
 var major_timer := 5.0
 var major_interval := 5.0
 
-
 #
 # Critical Events
 #
@@ -29,16 +27,23 @@ var major_interval := 5.0
 var critical_timer := 10.0
 var critical_interval := 10.0
 
+## difficulty
+var difficulty_timer := 0.0
+
 
 func _process(delta):
+
+	update_difficulty()
 
 	ambient_timer -= delta
 	major_timer -= delta
 	critical_timer -= delta
+	difficulty_timer += delta
+
 
 	if ambient_timer <= 0:
-
-		spawn_ambient()
+		smartPeckNeeded = !smartPeckNeeded
+		spawn_ambient(smartPeckNeeded)
 
 		ambient_timer = ambient_interval
 
@@ -55,82 +60,225 @@ func _process(delta):
 		critical_timer = critical_interval
 
 
-func spawn_ambient():
+#
+# Ambient
+#
+
+func spawn_ambient(spawnSmartPeck):
 
 	#
-	# Constant peck pressure
+	# One guaranteed smart peck
 	#
+	if spawnSmartPeck:
+		spawn_delayed_smart_peck(
+			0.0,
+			ambient_interval
+		)
 
-	var peck_count = randi_range(
-		1,
-		4
+	#
+	# Plus some random noise
+	#
+	spawn_delayed_peck(
+		randi_range(1, 3),
+		ambient_interval
 	)
 
-	for i in range(peck_count):
 
-		spawn_peck()
-
+#
+# Major
+#
 
 func spawn_major():
+	spawn_delayed_hazard(
+		randi_range(1, 2),
+		peck_scene,
+		major_interval * 0.5)
 
-	#
-	# Larger events
-	#
+	spawn_delayed_hazard(
+		randi_range(1, 2),
+		trowel_scene,
+		major_interval * 0.75
+	)
 
-	for i in range(
-		randi_range(1, 2)
-	):
+	spawn_delayed_hazard(
+		1,
+		spade_scene,
+		major_interval
+	)
 
-		spawn_peck()
 
-	for i in range(
-		randi_range(1, 2)
-	):
-
-		spawn_trowel()
-
-	#
-	# Optional spade
-	#
-
-	if randf() < 0.6:
-
-		spawn_spade()
-
+#
+# Critical
+#
 
 func spawn_critical():
 
-	spawn_trowel()
-	spawn_trowel()
+	var pattern = randi_range(0, 4)
+	match pattern:
 
-	spawn_spade()
+		#
+		# Area Denial
+		#
 
-	spawn_paw()
+		0:
+			spawn_delayed_hazard(
+				2,
+				spade_scene,
+				critical_interval * 0.5
+			)
+			spawn_delayed_hazard(
+				1,
+				paw_scene,
+				critical_interval * 0.5
+			)
 
+		#
+		# Sweeper
+		#
 
-func spawn_peck():
+		1:
+
+			spawn_delayed_hazard(
+				randi_range(2, 4),
+				trowel_scene,
+				critical_interval
+			)
+
+		#
+		# Cross Pressure
+		#
+
+		2:
+			spawn_delayed_hazard(
+				2,
+				paw_scene,
+				critical_interval * 0.75
+			)
+
+			spawn_delayed_hazard(
+				2,
+				trowel_scene,
+				critical_interval * 0.75
+			)
+
+		#
+		# BirdMania
+		#
+
+		3:
+			spawn_delayed_hazard(
+				randi_range(15, 25),
+				peck_scene,
+				2
+			)
+			
+		#
+		# CatsCatsCats!
+		#
+
+		4:
+			spawn_delayed_hazard(
+				randi_range(1, 4),
+				paw_scene,
+				2
+			)
+
+func spawn_delayed_peck(
+	min_delay : float,
+	max_delay : float
+):
+
+	_spawn_peck(
+		randf_range(
+			min_delay,
+			max_delay
+		),
+		false
+	)
+	
+func spawn_delayed_smart_peck(
+	min_delay : float,
+	max_delay : float
+):
+
+	_spawn_peck(
+		randf_range(
+			min_delay,
+			max_delay
+		),
+		true
+	)
+	
+func _spawn_peck(
+	delay : float,
+	smart : bool
+):
+
+	await get_tree().create_timer(
+		delay
+	).timeout
 
 	var peck = peck_scene.instantiate()
+
+	peck.smart = smart
 
 	get_parent().add_child(peck)
 
 
-func spawn_trowel():
-
-	var trowel = trowel_scene.instantiate()
-
-	get_parent().add_child(trowel)
 
 
-func spawn_spade():
+#
+# Generic delayed spawner
+#
 
-	var spade = spade_scene.instantiate()
+func spawn_delayed_hazard(
+	amount : int,
+	scene : PackedScene,
+	max_delay : float
+):
+	if amount == 0:
+		return
+	for i in range(amount):
+		_spawn_hazard(
+			scene,
+			randf_range(
+				0,
+				max_delay
+			)
+	)
 
-	get_parent().add_child(spade)
 
+func _spawn_hazard(
+	scene : PackedScene,
+	delay : float
+) -> void:
 
-func spawn_paw():
+	await get_tree().create_timer(
+		delay
+	).timeout
 
-	var paw = paw_scene.instantiate()
+	var hazard = scene.instantiate()
 
-	get_parent().add_child(paw)
+	get_parent().add_child(hazard)
+	
+func update_difficulty():
+
+	if difficulty_timer < 30:
+		return
+
+	var difficulty = (difficulty_timer - 30.0)
+
+	ambient_interval = max(
+		0.6,
+		1.0 - difficulty * 0.002
+	)
+
+	major_interval = max(
+		3.0,
+		5.0 - difficulty * 0.01
+	)
+
+	critical_interval = max(
+		6.0,
+		10.0 - difficulty * 0.02
+	)

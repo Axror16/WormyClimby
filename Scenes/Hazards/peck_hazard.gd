@@ -12,6 +12,8 @@ var state := State.WARNING
 
 var target_node : Vector2i
 
+var smart := false
+
 var warning_time := 2.0
 var strike_time := 0.15
 
@@ -20,10 +22,16 @@ var timer := 0.0
 
 func _ready():
 
-	target_node = Vector2i(
-		randi() % grid.columns,
-		randi() % grid.rows
-	)
+	if smart:
+
+		target_node = player.body.pick_random()
+
+	else:
+
+		target_node = Vector2i(
+			randi() % grid.columns,
+			randi() % grid.rows
+		)
 
 	timer = warning_time
 
