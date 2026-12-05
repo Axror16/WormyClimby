@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://be4quym246n4o"]
 
 [ext_resource type="Script" uid="uid://4rbg4ooynte4" path="res://Scenes/Hazards/paw_hazard.gd" id="1_6lg5e"]
+[ext_resource type="Texture2D" uid="uid://bcowb6lou0ptl" path="res://CrapAssets/Paw/Paw.png" id="2_mvccl"]
+[ext_resource type="Texture2D" uid="uid://v40urs34rsyf" path="res://CrapAssets/Paw/PawNClaw.png" id="3_jvnv1"]
 
 [node name="PawHazard" type="Node2D" unique_id=1815419656]
 script = ExtResource("1_6lg5e")
+
+[node name="IndicatorPawSprite" type="Sprite2D" parent="." unique_id=1598262289]
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("2_mvccl")
+
+[node name="DamagePawSprite" type="Sprite2D" parent="." unique_id=704765658]
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("3_jvnv1")
+
+[node name="ShaderGlobalsOverride" type="ShaderGlobalsOverride" parent="." unique_id=61328903]

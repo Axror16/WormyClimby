@@ -34,9 +34,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 40
-text = "Use arrow keys to navigate
+text = "The wall is a dangerous place for a worm...
 
-Avoid everything inedible
+Use the arrow keys to try and survive the onslaught
 
 Press SPACE to begin"
 fit_content = true
