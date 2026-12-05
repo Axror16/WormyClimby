@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dpqei3ccpeil3"]
+
+[ext_resource type="Texture2D" uid="uid://dtnxpry0hmkom" path="res://CrapAssets/BigWall.png" id="1_626he"]
+[ext_resource type="Script" uid="uid://cf61ym231itq" path="res://Scenes/start_menu.gd" id="1_jgtwh"]
+
+[node name="StartMenu" type="Node2D" unique_id=1383993410]
+script = ExtResource("1_jgtwh")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1522887941]
+position = Vector2(-185, -182)
+scale = Vector2(0.45580712, 0.45580712)
+texture = ExtResource("1_626he")
+centered = false
+
+[node name="Node2D" type="Node2D" parent="." unique_id=774196699]
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=662820085]
+offset_right = 1282.0
+offset_bottom = 722.0
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect2" unique_id=1461161984]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -641.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 362.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 40
+text = "Use arrow keys to navigate
+
+Avoid everything inedible
+
+Press SPACE to begin"
+fit_content = true
+tab_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1

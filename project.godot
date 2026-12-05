@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Climbing"
-run/main_scene="uid://cha6futtnf4t3"
+run/main_scene="uid://dpqei3ccpeil3"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameStats="*uid://c8ay5drawkers"
 
 [display]
 

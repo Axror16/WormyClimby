@@ -1,13 +1,38 @@
 [gd_scene format=3 uid="uid://bw8gq31swjvyl"]
 
+[ext_resource type="Script" uid="uid://ke0ywy2dt4gy" path="res://Scenes/end_game_stats.gd" id="1_xxcij"]
+
 [node name="DeathBG" type="Control" unique_id=571075532]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1086489483]
+[node name="BlackRect" type="ColorRect" parent="." unique_id=1086489483]
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
 color = Color(0, 0, 0, 1)
+
+[node name="EndGameStats" type="Control" parent="." unique_id=1873182097]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xxcij")
+
+[node name="GameStats" type="RichTextLabel" parent="EndGameStats" unique_id=1919026825]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 31.547
+anchor_bottom = 17.550001
+offset_left = -21.0
+offset_top = -17.0
+offset_right = 17.119995
+offset_bottom = 18.999939
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1

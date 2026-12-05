@@ -16,7 +16,7 @@ var pending_growth := 0
 
 var invulnerable := false
 var invulnerable_timer := 0.0
-var invulnerable_duration := 0.75
+var invulnerable_duration := 0.25
 
 
 func _ready():
@@ -85,12 +85,12 @@ func _process(delta):
 	move_cooldown -= delta
 
 	if invulnerable:
-
 		invulnerable_timer -= delta
+		queue_redraw()
 
 		if invulnerable_timer <= 0:
-
 			invulnerable = false
+			queue_redraw()
 
 	if move_cooldown > 0:
 		return
@@ -113,6 +113,9 @@ func _process(delta):
 		if move_direction(held_direction):
 
 			move_cooldown = move_interval
+	
+	## Track time alive
+	GameStats.survival_time += delta
 
 
 func move_direction(
@@ -199,6 +202,11 @@ func move_to_node(
 func grow():
 
 	pending_growth += 1
+	
+	GameStats.max_length = max(
+		GameStats.max_length,
+		body.size() + pending_growth
+	)
 
 
 func occupies_node(
@@ -270,7 +278,13 @@ func _draw():
 
 	if invulnerable:
 
-		body_color = Color.RED
+		var flash := sin(Time.get_ticks_msec() * 0.03)
+
+		body_color.a = lerp(
+			0.3,
+			1.0,
+			(flash + 1.0) / 2.0
+		)
 
 	for i in range(body.size() - 1):
 
