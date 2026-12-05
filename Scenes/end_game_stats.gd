@@ -27,6 +27,17 @@ func _ready():
 		+ str(survival_time)
 		+ "s\n\n"
 		+ message
+		+"\n\n Press SPACE to play again :D"
 	)
 
 	print(label)
+
+func _input(event):
+
+	if event.is_action_pressed("ui_accept"):
+
+		GameStats.reset()
+
+		get_tree().change_scene_to_file(
+			"res://Scenes/start_menu.tscn"
+		)

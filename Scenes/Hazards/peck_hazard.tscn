@@ -1,6 +1,40 @@
 [gd_scene format=3 uid="uid://rnuex6efpo4t"]
 
 [ext_resource type="Script" uid="uid://yu0efqaswcdp" path="res://Scenes/Hazards/peck_hazard.gd" id="1_6rpex"]
+[ext_resource type="Texture2D" uid="uid://dtybcj1gvn1jc" path="res://CrapAssets/Peck/BirdPeck.png" id="2_ep16l"]
+[ext_resource type="Texture2D" uid="uid://ds7msjww0t5od" path="res://CrapAssets/Peck/BirdPeckWithImpact.png" id="3_n0glk"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7pxi5"]
+load_path = "res://.godot/imported/WhiteWarningCross.png-f0f4bb71304edc4c2bbc1ed8d89c9887.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rknfe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ep16l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n0glk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n0glk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ep16l")
+}],
+"loop": false,
+"name": &"Peck",
+"speed": 8.0
+}]
 
 [node name="PeckHazard" type="Node2D" unique_id=766180288]
 script = ExtResource("1_6rpex")
+
+[node name="WarningSprite" type="Sprite2D" parent="." unique_id=308164008]
+texture = SubResource("CompressedTexture2D_7pxi5")
+
+[node name="BirdPeckImpact" type="AnimatedSprite2D" parent="." unique_id=1130801618]
+sprite_frames = SubResource("SpriteFrames_rknfe")
+animation = &"Peck"
+frame = 3
+frame_progress = 1.0

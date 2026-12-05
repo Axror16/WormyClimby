@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmg4eturn0i1w"
-path="res://.godot/imported/Wall_40.png-8ce254b880359dcf96d1b93e4c8cd182.ctex"
+uid="uid://cx1tyxa6jxavh"
+path="res://.godot/imported/TrowelAllBrown.png-5530e516914dbd73e59d7c4dda8917be.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Wall_40.png"
-dest_files=["res://.godot/imported/Wall_40.png-8ce254b880359dcf96d1b93e4c8cd182.ctex"]
+source_file="res://CrapAssets/Trowel/TrowelAllBrown.png"
+dest_files=["res://.godot/imported/TrowelAllBrown.png-5530e516914dbd73e59d7c4dda8917be.ctex"]
 
 [params]
 
