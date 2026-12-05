@@ -8,6 +8,8 @@ enum State {
 	SWEEP
 }
 
+@onready var TrowelSprite : Sprite2D = $TrowelSprite
+
 static var active_rows : Array[int] = []
 
 var state := State.WARNING
@@ -25,7 +27,7 @@ var moving_right := true
 
 
 func _ready():
-
+	TrowelSprite.hide()
 	var available_rows : Array[int] = []
 
 	for row in range(grid.rows):
@@ -55,6 +57,7 @@ func _exit_tree():
 	active_rows.erase(target_row)
 
 
+
 func _process(delta):
 
 	timer -= delta
@@ -71,46 +74,52 @@ func _process(delta):
 				state = State.SWEEP
 
 				if moving_right:
-
 					current_column = 0
-
 				else:
-
 					current_column = grid.columns - 1
 
-				timer = step_time
+				TrowelSprite.show()
+				position_trowel(current_column)
 
-				queue_redraw()
+				timer = step_time
 
 		State.SWEEP:
 
 			if timer <= 0:
-
 				check_hit()
 
 				if moving_right:
-
 					current_column += 1
-
 				else:
-
 					current_column -= 1
+
+				if current_column < 0 or current_column >= grid.columns:
+					queue_free()
+					return
+
+				var next_node = grid.get_node_position(
+					Vector2i(current_column, target_row)
+				)
+
+				var direction = 1 if moving_right else -1
+
+				var half_width = (
+					TrowelSprite.texture.get_width()
+					* TrowelSprite.scale.x / 2
+				)
+
+				var next_position = next_node - Vector2(direction * half_width,	63)
+
+				var tween = create_tween()
+				tween.tween_property(
+					TrowelSprite,
+					"global_position",
+					next_position,
+					step_time
+				)
 
 				timer = step_time
 
-				queue_redraw()
-
-				if moving_right:
-
-					if current_column >= grid.columns:
-
-						queue_free()
-
-				else:
-
-					if current_column < 0:
-
-						queue_free()
 
 
 func check_hit():
@@ -123,6 +132,21 @@ func check_hit():
 	if player.occupies_node(node):
 
 		player.damage(1, "trowel")
+
+
+func position_trowel(column : int):
+
+	var node_pos = grid.get_node_position(
+		Vector2i(column, target_row)
+	)
+
+	var direction = 1 if moving_right else -1
+
+	var half_width = TrowelSprite.texture.get_width() * TrowelSprite.scale.x / 2
+
+	TrowelSprite.global_position = node_pos - Vector2(direction * half_width, 63)
+
+	TrowelSprite.flip_h = !moving_right
 
 
 func _draw():

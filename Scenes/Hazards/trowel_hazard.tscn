@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://x51xag4ypo1p"]
 
 [ext_resource type="Script" uid="uid://e5q30pliykwi" path="res://Scenes/Hazards/trowel_hazard.gd" id="1_jjkcs"]
+[ext_resource type="Texture2D" uid="uid://cx1tyxa6jxavh" path="res://CrapAssets/Trowel/TrowelAllBrown.png" id="2_fhmm5"]
 
 [node name="TrowelHazard" type="Node2D" unique_id=1558509713]
 script = ExtResource("1_jjkcs")
+
+[node name="TrowelSprite" type="Sprite2D" parent="." unique_id=1980027218]
+texture_filter = 1
+position = Vector2(-129, -129)
+scale = Vector2(2, 2)
+texture = ExtResource("2_fhmm5")
